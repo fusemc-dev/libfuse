@@ -2,7 +2,7 @@ import { Identifier } from "./util/identifier";
 
 type Accessor<T extends Serializable> = () => T;
 type Updater<T extends Serializable> = (value: T) => T;
-type Mutator<T extends Serializable> = (value: T | Updater<T>) => void;
+type Mutator<T extends Serializable> = (value: T | Updater<T>) => T;
 
 export type Property<T extends Serializable> = {
     name: Identifier;
@@ -26,8 +26,8 @@ export type Serializable =
     | Map<
           Serializable,
           Serializable
-      > /* Thanks to our format, [Iota](https://fusemc.dev/iota), Maps work too */;
+      >; /* Thanks to our format, [Iota](https://fusemc.dev/iota), Maps work too */
 
 export interface Standardized {
-    [Serialize](): never;
+    [Serialize](): typeof Serialize;
 }

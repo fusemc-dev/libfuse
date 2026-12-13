@@ -1,14 +1,15 @@
 {
     "name": "libfuse",
     "type": "module",
-    "version": "1.0.0",
-    "description": "A TypeScript declaration for the Fuse framework.",
+    "version": "0.1.0",
+    "description": "TypeScript declarations for fuse.",
     "keywords": [
         "fuse",
-        "declaration",
+        "types",
         "typescript"
     ],
     "author": "Manchick",
     "license": "Apache-2.0",
+    "homepage": "https://fusemc.dev",
     "packageManager": "pnpm@10.22.0"
 }

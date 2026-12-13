@@ -1,8 +1,8 @@
 import { Serialize, Standardized } from "./serialization";
 
 export abstract class Vec2 implements Iterable<number>, Standardized {
-    readonly x: number;
-    readonly y: number;
+    declare readonly x: number;
+    declare readonly y: number;
 
     private constructor() {}
 
@@ -23,13 +23,13 @@ export abstract class Vec2 implements Iterable<number>, Standardized {
 
     abstract toString(): "[object Vec2]";
     abstract [Symbol.iterator](): IterableIterator<number>;
-    abstract [Serialize](): never;
+    abstract [Serialize](): typeof Serialize;
 }
 
 export abstract class Vec3 implements Iterable<number>, Standardized {
-    readonly x: number;
-    readonly y: number;
-    readonly z: number;
+    declare readonly x: number;
+    declare readonly y: number;
+    declare readonly z: number;
 
     private constructor() {}
 
@@ -50,5 +50,14 @@ export abstract class Vec3 implements Iterable<number>, Standardized {
 
     abstract toString(): "[object Vec3]";
     abstract [Symbol.iterator](): IterableIterator<number>;
-    abstract [Serialize](): never;
+    abstract [Serialize](): typeof Serialize;
+}
+
+export abstract class AABB implements Standardized {
+    declare readonly lower: Vec3;
+    declare readonly higher: Vec3;
+
+    private constructor() {}
+
+    abstract [Serialize](): typeof Serialize;
 }

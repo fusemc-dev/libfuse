@@ -3,6 +3,6 @@ import { Identifier, ValidateIdentifier } from "./util/identifier";
 export interface Registered {
     readonly type: Identifier;
 
-    isOf<S extends string>(type: ValidateIdentifier<S>): boolean;
-    isIn<S extends string>(type: ValidateIdentifier<S>): boolean;
+    isOf<T extends string>(type: ValidateIdentifier<T>): boolean;
+    isIn<T extends string>(type: ValidateIdentifier<T>): boolean;
 }

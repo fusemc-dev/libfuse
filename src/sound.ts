@@ -14,8 +14,6 @@ export type Sound = {
         | "ambient"
         | "voice"
         | "ui";
-    playback?: {
-        volume?: number;
-        pitch?: number;
-    };
+    volume?: number;
+    pitch?: number;
 };
