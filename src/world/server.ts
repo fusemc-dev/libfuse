@@ -45,13 +45,27 @@ export abstract class Server {
     // @since 0.1.0
     abstract broadcast(callback: (player: Player) => void): void;
 
-    // -- all of the bossbar methods are debatable --
-    abstract createBossbar<T extends string>(identifier: ValidateIdentifier<T>,
-                                             name:       Text): Bossbar;
-    abstract removeBossbar<T extends string>(identifier: ValidateIdentifier<T>): boolean;
-    abstract bossbars<T extends string>(identifier: ValidateIdentifier<T>): Bossbar[];
-    abstract bossbar<T extends string>(identifier: ValidateIdentifier<T>,): Bossbar;
-    // -- all of the bossbar methods are debatable --
+    // Return the bossbar under
+    // the given 'identifier'.
+    // ---
+    // If 'action' is set to 'create',
+    // the bossbar with the given name
+    // is created unless it already
+    // exists.
+    //
+    // If 'action' is set to 'remove',
+    // the bossbar is removed instead.
+    //
+    // @since 0.1.0
+    abstract bossbar<T extends string>(identifier: ValidateIdentifier<T>,
+                                       options?:   | { action: "create", name: Text }
+                                                   | { action: "remove" }
+                                                   | { action: "return" }
+    // Return the list of all
+    // registered bossbars.
+    // ---
+    // @since 0.1.0
+    abstract bossbars(): Bossbar[];
 
     // Return the current value
     // of the given gamerule.
@@ -62,7 +76,7 @@ export abstract class Server {
     // to the given 'value'.
     // ---
     // @since 0.1.0
-    abstract gamerule<T extends string>(type: ValidateIdentifier<T>,
+    abstract gamerule<T extends string>(type:  ValidateIdentifier<T>,
                                         value: number | boolean): void;
     // Return the current
     // difficulty.
@@ -74,12 +88,38 @@ export abstract class Server {
     // ---
     // @since 0.1.0
     abstract difficulty(difficulty: 'peaceful' | 'easy' | 'normal' | 'hard' | 'hardcore',
-                        options?:   { force?: boolean }): boolean; 
+                        options?:   { force?: boolean }): boolean;
+    // Return the objective
+    // under the given 'name'.
+    // ---
+    // If 'action' is set to 'create',
+    // the objective of the given type
+    // is created unless it already
+    // exists.
+    //
+    // If 'action' is set to 'remove',
+    // the objective is removed instead.
+    //
+    // @since 0.1.0
+    abstract objective(name:     string,
+                       options?: | { action: "create", type: string }
+                                 | { action: "remove" }
+                                 | { action: "return" }): Objective;
+    // Return the list of all
+    // registered objectives.
+    // ---
+    // @since 0.1.0
+    abstract objectives(): Objective[];
+    // Return the clock registered
+    // under the given 'type'.
+    // ---
+    // @since 0.1.0
+    abstract clock<T extends string>(type: ValidateIdentifier<T>): Clock;
     // Return the registry under
     // the given 'identifier'.
     // ---
     // @since 0.1.0
-    abstract registry<S extends string>(type: ValidateIdentifier<S>): Registry;
+    abstract registry<T extends string>(type: ValidateIdentifier<T>): Registry;
     // Initiate the shutdown
     // sequence of the server.
     // ---
@@ -130,7 +170,8 @@ export abstract class World implements Registered {
     // is dropped too.
     //
     // @since 0.1.0
-    abstract break(position: Vec3 | [number, number, number], options?: { drop?: boolean }): void;
+    abstract break(position: Vec3 | [number, number, number],
+                   options?: { drop?: boolean }): void;
     // Spawn the entity defined by
     // the given definition at the
     // specified position.
@@ -139,12 +180,27 @@ export abstract class World implements Registered {
     abstract spawn(definition: EntityDefinition,
                    position:   Vec3 | [number, number, number]): Entity;
     // Drop the given loot table
-    // as a series of items at
+    // as a series of items atdsas
     // the specified position.
     // ---
     // @since 0.1.0
     abstract drop<T extends string>(table:    ValidateIdentifier<T> | Identifier,
                                     position: Vec3 | [number, number, number]): void;
+    // Return the default clock
+    // of the dimension represented
+    // by the world.
+    // ---
+    // If no default clock is defined
+    // for the dimension, 'undefined'
+    // is returned instead.
+    //
+    // Among the standard dimensions,
+    // only 'minecraft:overworld' and
+    // 'minecraft:the_end' have a
+    // default clock defined.
+    //
+    // @since 0.1.0
+    abstract clock(): Clock | undefined;
     // Select all entities that
     // satisfy the given 'predicate'
     // from the world.
@@ -174,6 +230,34 @@ export abstract class World implements Registered {
     // ---
     // @since 0.1.0
     abstract function<T extends string>(identifier: ValidateIdentifier<T>): void;
+}
+
+export abstract class Clock {
+
+    private constructor() {}
+
+    abstract query<T extends string>(timeline: ValidateIdentifier<T>): void;
+    abstract set(time: number): void;
+    abstract set(marker: ValidateIdentifier<T>): void;
+    
+    abstract rate(timeline: ValidateIdentifier<T>): number;
+    abstract rate(rate: number) void;
+    abstract pause(): boolean;
+    abstract resume(): boolean;
+}
+
+export abstract class Objective {
+
+    declare readonly name: string;
+    declare readonly type: string;
+
+    private constructor() {}
+
+    abstract get(name: string): integer;
+    abstract set(name: string, value: integer): integer;
+    abstract increment(name: string): integer;
+    abstract decrement(name: string): integer;
+    abstract reset(name: string): integer;
 }
 
 export abstract class Registry implements Registered, Iterable<string> {
