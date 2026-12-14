@@ -11,7 +11,7 @@ import {
     TrimTrailing,
 } from "../source";
 import { IsLiteral } from "../util";
-import { Identifier, ParseIdentifier } from "../util/identifier";
+import { Identifier, ReadParts } from "../util/identifier";
 import { Text } from "../util/typography";
 import { Server, World } from "../world/server";
 
@@ -186,7 +186,7 @@ type ReadSuggester<
     Buffer extends string,
 > = Source extends `${infer Head}${infer Tail}`
     ? Head extends `>`
-        ? ParseIdentifier<TrimTrailing<Buffer>> extends Some<
+        ? ReadParts<TrimTrailing<Buffer>> extends Some<
               [infer Namespace extends string, infer Path extends string]
           >
             ? Some<[`${Namespace}:${Path}`, Source]>

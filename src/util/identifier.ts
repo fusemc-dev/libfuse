@@ -16,14 +16,14 @@ export abstract class Identifier implements Iterable<string>, Standardized {
 
 export type ValidateIdentifier<Source extends string> =
     | (IsLiteral<Source> extends true
-          ? ParseIdentifier<Source> extends Some<infer _>
+          ? ReadParts<Source> extends Some<infer _>
               ? Source
               : never
           : string)
     | Identifier;
 
 export type Lenient<Source extends string> =
-    ParseIdentifier<Source> extends Some<
+    ReadParts<Source> extends Some<
         [infer Namespace extends string, infer Path extends string]
     >
         ? Namespace extends "minecraft"
@@ -32,13 +32,13 @@ export type Lenient<Source extends string> =
         : never;
 
 export type NormalizeIdentifier<Source extends string> =
-    ParseIdentifier<Source> extends Some<
+    ReadParts<Source> extends Some<
         [infer Namespace extends string, infer Path extends string]
     >
         ? Some<`${Namespace}:${Path}`>
         : None;
 
-export type ParseIdentifier<Source extends string> =
+export type ReadParts<Source extends string> =
     ParseNamespace<Source> extends Some<
         [infer Namespace, infer Path extends string]
     >

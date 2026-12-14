@@ -1,5 +1,3 @@
-import { EventType, UnboundCallback } from "./disastrous/event_type";
-import { ParseSelector, ValidateSelector } from "./disastrous/selector";
 import { Property, Serializable } from "./serialization";
 import { Identifier, ValidateIdentifier } from "./util/identifier";
 import { AABB, Vec2, Vec3 } from "./math";
@@ -13,6 +11,7 @@ import {
     ReadPrefixedPath,
     Source,
 } from "./marshal/marshal";
+import { Select, Selector } from "./disastrous/disastrous";
 
 export declare const fuse: Entrypoint;
 export declare const io: IO;
@@ -46,8 +45,11 @@ interface Entrypoint {
      * on the type of the disaster.
      *
      * ```ts
-     * script.on("minecraft:interact/item[hand(main)]", (player, item) => {
-     *     player.sendMessage("Hello, world!");
+     * fuse.on("minecraft:interact/item", (player, item, hand) => {
+     *     if (hand.is("main")) {
+     *         player.message("Hello, world!");
+     *         return "success";
+     *     }
      *     return "pass";
      * })
      * ```
@@ -55,12 +57,8 @@ interface Entrypoint {
      * @since 0.1.0
      */
     on<T extends string>(
-        selector: ValidateSelector<T>,
-        callback: ParseSelector<T> extends Some<infer Result>
-            ? Result extends EventType<infer _, infer Callback>
-                ? Callback
-                : UnboundCallback
-            : never,
+        selector: Selector<T>,
+        callback: Select<T>
     ): void;
 
     // Register a command on

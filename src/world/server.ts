@@ -1,6 +1,6 @@
 import { Block, BlockDefinition } from "../block/block";
-import { Bossbar } from "../bossbar";
 import { Entity, EntityDefinition, Player } from "../entity/entity";
+import { integer } from "../libfuse";
 import { Vec3 } from "../math";
 import { Registered } from "../registered";
 import { Sound } from "../sound";
@@ -104,7 +104,7 @@ export abstract class Server {
     abstract objective(name:     string,
                        options?: | { action: "create", type: string }
                                  | { action: "remove" }
-                                 | { action: "return" }): Objective;
+                                 | { action: "return" }): Objective;
     // Return the list of all
     // registered objectives.
     // ---
@@ -180,7 +180,7 @@ export abstract class World implements Registered {
     abstract spawn(definition: EntityDefinition,
                    position:   Vec3 | [number, number, number]): Entity;
     // Drop the given loot table
-    // as a series of items atdsas
+    // as a series of items at
     // the specified position.
     // ---
     // @since 0.1.0
@@ -232,16 +232,26 @@ export abstract class World implements Registered {
     abstract function<T extends string>(identifier: ValidateIdentifier<T>): void;
 }
 
+export abstract class Bossbar {
+
+    private constructor() {}
+
+    abstract name(): Text;
+    abstract name(name: Text): void;
+    abstract visible(): boolean;
+    abstract visible(visible: boolean): void;;
+}
+
 export abstract class Clock {
 
     private constructor() {}
 
     abstract query<T extends string>(timeline: ValidateIdentifier<T>): void;
     abstract set(time: number): void;
-    abstract set(marker: ValidateIdentifier<T>): void;
+    abstract set<T extends string>(marker: ValidateIdentifier<T>): void;
     
-    abstract rate(timeline: ValidateIdentifier<T>): number;
-    abstract rate(rate: number) void;
+    abstract rate(): number;
+    abstract rate(rate: number): void;
     abstract pause(): boolean;
     abstract resume(): boolean;
 }

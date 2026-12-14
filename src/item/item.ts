@@ -70,6 +70,13 @@ export abstract class Item implements Registered {
     abstract toString(): string;
 }
 
+export abstract class Hand {
+
+    private constructor() {};
+
+    abstract is(hand: Hand | "main" | "off"): boolean;
+}
+
 export type ItemDefinition = {
     type: WithSuggestion<"minecraft:">;
     count: integer;
