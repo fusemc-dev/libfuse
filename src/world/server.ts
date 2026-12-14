@@ -60,7 +60,7 @@ export abstract class Server {
     abstract bossbar<T extends string>(identifier: ValidateIdentifier<T>,
                                        options?:   | { action: "create", name: Text }
                                                    | { action: "remove" }
-                                                   | { action: "return" }
+                                                   | { action: "return" }): Bossbar;
     // Return the list of all
     // registered bossbars.
     // ---
