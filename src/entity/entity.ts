@@ -23,10 +23,10 @@ export abstract class Entity implements Registered {
     abstract content(slot: string): Item;
     abstract insert(slot: string, candidate: Item | ItemDefinition): void;
 
-    abstract hasTag(tag: string): boolean;
-    abstract appendTag(tag: string): boolean;
-    abstract removeTag(tag: string): boolean;
-
+    abstract tag(tag: string, options?: { action: "append" }
+                                      | { action: "remove" }
+                                      | { action: "return" }): boolean;
+    
     abstract matches<T extends string>(predicate: ValidateIdentifier<T>,): boolean;
     abstract damage<T extends string>(type: ValidateIdentifier<T>, amount: number,): boolean;
     abstract execute(command: string): void;
@@ -39,7 +39,7 @@ export abstract class Entity implements Registered {
                                         position: Vec3 | [number, number, number],
                                         rotation: Vec2 | [number, number]): boolean;
 
-    abstract isSneaking(): boolean;
+    abstract sneaking(): boolean;
     abstract position(): Vec3;
     abstract world(): World;
 }
@@ -49,8 +49,9 @@ export abstract class Living extends Entity {
         super();
     }
 
-    abstract effect(): void;
-    abstract clearEffect(): void;
+    abstract effect<T extends string>(type: ValidateIdentifier<T>, options?: { action: "grant", duration: number, amplifier: number }
+                                                                           | { action: "clear" }
+                                                                           | { action: "return" }): { duration: number, amplifier: number };
     abstract attribute<T extends string>(type: ValidateIdentifier<T>): Attribute;
 }
 
@@ -63,8 +64,9 @@ export abstract class Player extends Living {
     abstract subtitle(subtitle: Text): void;
     abstract actionbar(actionbar: Text): void;
 
-    abstract grantAdvancement(advancement: string): boolean;
-    abstract revokeAdvancement(advancement: string): boolean;
+    abstract advancement<T extends string>(type: ValidateIdentifier<T>, options?: { action: "grant", criterion?: string }
+                                                                               |  { action: "revoke", criterion?: string }
+                                                                               |  { action: "return", criterion?: string }): boolean;
 
     abstract sendMessage(message: Text): void;
     abstract playSound(sound: Sound): void;
